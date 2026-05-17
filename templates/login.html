@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вхід</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="auth-body">
+  <main class="auth-page">
+    <section class="auth-card card">
+      <div class="auth-head">
+        <h1>Вхід у систему</h1>
+        <p>Увійди за логіном і паролем, щоб перейти до аналізу текстів.</p>
+      </div>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash-wrap">
+            {% for message in messages %}
+              <div class="flash">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="post" class="auth-form">
+        <label>
+          Логін
+          <input type="text" name="username" value="{{ username or '' }}" placeholder="Наприклад: vitalii" autocomplete="username" required>
+        </label>
+
+        <label>
+          Пароль
+          <input type="password" name="password" placeholder="Введи пароль" autocomplete="current-password" required>
+        </label>
+
+        <button class="primary-btn full-btn" type="submit">Увійти</button>
+      </form>
+
+      <p class="auth-bottom">
+        Немає профілю?
+        <a href="{{ url_for('register') }}">Зареєструватися</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

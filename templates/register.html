@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Реєстрація</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="auth-body">
+  <main class="auth-page">
+    <section class="auth-card card">
+      <div class="auth-head">
+        <h1>Створення профілю</h1>
+        <p>Вкажи пошту, пароль і логін, який буде відображатися на сайті.</p>
+      </div>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash-wrap">
+            {% for message in messages %}
+              <div class="flash">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="post" class="auth-form">
+        <label>
+          Логін / ім’я на сайті
+          <input type="text" name="username" value="{{ username or '' }}" placeholder="Наприклад: vitalii" autocomplete="username" required>
+        </label>
+
+        <label>
+          Електронна пошта
+          <input type="email" name="email" value="{{ email or '' }}" placeholder="example@email.com" autocomplete="email" required>
+        </label>
+
+        <label>
+          Пароль
+          <input type="password" name="password" placeholder="Створи пароль" autocomplete="new-password" required>
+        </label>
+
+        <label>
+          Повтор пароля
+          <input type="password" name="confirm_password" placeholder="Повтори пароль" autocomplete="new-password" required>
+        </label>
+
+        <button class="primary-btn full-btn" type="submit">Створити профіль</button>
+      </form>
+
+      <p class="auth-bottom">
+        Уже маєш профіль?
+        <a href="{{ url_for('login') }}">Увійти</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

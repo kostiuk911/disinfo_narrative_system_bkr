@@ -1,0 +1,5 @@
+﻿row_index,rank,narrative_id,narrative_name,category,score,matched_keywords,matched_phrases,risk_level
+0,1,front_collapse,На фронті катастрофа,Фронт і бойові дії,0.143,втрат,,high
+0,2,nato_proxy_war,НАТО воює руками України,НАТО та ЄС,0.143,україн,,high
+0,3,ukraine_artificial_state,Україна — штучна держава,Історія та ідентичність,0.143,україн,,high
+1,1,neutral_sport,Нейтральна спортивна новина,Нейтральний контент,0.143,команд,,low

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Історія запусків</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="simple-page">
+    <div class="section-head mb-24">
+      <div>
+        <h1>Історія запусків</h1>
+        <p class="muted">Тут зберігаються останні результати аналізу.</p>
+      </div>
+      <div class="inline-actions"><a class="secondary-btn" href="{{ url_for('profile') }}">Профіль</a><a class="secondary-btn" href="{{ url_for('index') }}">Повернутися</a></div>
+    </div>
+
+    <div class="card table-card">
+      {% if history %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Топ-наратив</th>
+              <th>Фрагменти</th>
+              <th>Потенц. дезінформація</th>
+              <th>Сер. risk</th>
+              <th>Дія</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in history %}
+            <tr>
+              <td>{{ item.created_at }}</td>
+              <td>{{ item.summary.top_narrative }}</td>
+              <td>{{ item.summary.total_fragments }}</td>
+              <td>{{ item.summary.disinfo_fragments }}</td>
+              <td>{{ item.summary.avg_risk_score }}</td>
+              <td><a class="secondary-btn small-btn" href="{{ url_for('history_detail', run_id=item.run_id) }}">Відкрити</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="muted">Історія порожня.</p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

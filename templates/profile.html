@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профіль</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="simple-page">
+    <div class="section-head mb-24">
+      <div>
+        <h1>Профіль користувача</h1>
+        <p class="muted">Особисті дані та статистика запусків.</p>
+      </div>
+      <div class="inline-actions">
+        <a class="secondary-btn" href="{{ url_for('index') }}">Новий аналіз</a>
+        <a class="secondary-btn" href="{{ url_for('history_list') }}">Історія</a>
+        <a class="secondary-btn" href="{{ url_for('logout') }}">Вийти</a>
+      </div>
+    </div>
+
+    <section class="profile-grid">
+      <div class="card profile-main">
+        <div class="profile-avatar">{{ user.username[:1]|upper }}</div>
+        <div>
+          <h2>{{ user.username }}</h2>
+          <p class="muted">{{ user.email }}</p>
+          <p class="muted">Дата створення профілю: {{ user.created_at }}</p>
+        </div>
+      </div>
+
+      <div class="stats-grid profile-stats">
+        <div class="stat-card"><span>Запуски</span><strong>{{ stats.total_runs }}</strong></div>
+        <div class="stat-card"><span>Фрагменти</span><strong>{{ stats.total_fragments }}</strong></div>
+        <div class="stat-card"><span>Потенц. дезінформація</span><strong>{{ stats.total_disinfo }}</strong></div>
+        <div class="stat-card"><span>Сер. risk score</span><strong>{{ stats.avg_risk }}</strong></div>
+      </div>
+    </section>
+
+    <section class="card table-card">
+      <h2>Останні запуски</h2>
+      {% if history %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Топ-наратив</th>
+              <th>Фрагменти</th>
+              <th>Потенц. дезінформація</th>
+              <th>Сер. risk</th>
+              <th>Дія</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in history[:10] %}
+            <tr>
+              <td>{{ item.created_at }}</td>
+              <td>{{ item.summary.top_narrative }}</td>
+              <td>{{ item.summary.total_fragments }}</td>
+              <td>{{ item.summary.disinfo_fragments }}</td>
+              <td>{{ item.summary.avg_risk_score }}</td>
+              <td><a class="secondary-btn small-btn" href="{{ url_for('history_detail', run_id=item.run_id) }}">Відкрити</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="muted">Запусків ще немає.</p>
+      {% endif %}
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Деталі запуску</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="simple-page">
+    <div class="section-head mb-24">
+      <div>
+        <h1>Деталі запуску</h1>
+        <p class="muted">Дата: {{ item.created_at }}</p>
+      </div>
+      <div class="inline-actions">
+        <a class="secondary-btn" href="{{ url_for('history_list') }}">До історії</a>
+        <a class="secondary-btn" href="{{ url_for('profile') }}">Профіль</a><a class="secondary-btn" href="{{ url_for('index') }}">Новий аналіз</a>
+      </div>
+    </div>
+
+    <section class="stats-grid">
+      <div class="stat-card"><span>Фрагменти</span><strong>{{ item.summary.total_fragments }}</strong></div>
+      <div class="stat-card"><span>Потенційна дезінформація</span><strong>{{ item.summary.disinfo_fragments }}</strong></div>
+      <div class="stat-card"><span>Достовірні фрагменти</span><strong>{{ item.summary.credible_fragments }}</strong></div>
+      <div class="stat-card"><span>Сер. risk score</span><strong>{{ item.summary.avg_risk_score }}</strong></div>
+      <div class="stat-card"><span>Топ-наратив</span><strong>{{ item.summary.top_narrative }}</strong></div>
+      <div class="stat-card"><span>ML-кластери</span><strong>{{ item.summary.cluster_count }}</strong></div>
+    </section>
+
+    <section class="card">
+      <h2>Попередній перегляд тексту</h2>
+      <p>{{ item.source_preview }}</p>
+    </section>
+
+    <section class="card">
+      <h2>Графіки</h2>
+      <div class="charts-grid">
+        <img src="{{ url_for('history_file', run_id=run_id, filename='class_distribution.png') }}" alt="Класи">
+        <img src="{{ url_for('history_file', run_id=run_id, filename='narrative_distribution.png') }}" alt="Наративи">
+        <img src="{{ url_for('history_file', run_id=run_id, filename='top_keywords.png') }}" alt="Слова">
+      </div>
+    </section>
+
+    <section class="tables-grid">
+      <div class="card table-card">
+        <h2>Фрагменти тексту</h2>
+        {% if messages %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Клас</th>
+                <th>Впевненість</th>
+                <th>Risk</th>
+                <th>Кластер</th>
+                <th>Наратив</th>
+                <th>Фрагмент</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in messages %}
+              <tr>
+                <td>{{ row.chunk_id }}</td>
+                <td>{{ row.predicted_class }}</td>
+                <td>{{ row.confidence }}</td>
+                <td>{{ row.risk_score }}</td>
+                <td>{{ row.ml_cluster_id }}</td>
+                <td>{{ row.narrative_name }}</td>
+                <td class="text-cell">{{ row.chunk_text }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}<p class="muted">Немає даних.</p>{% endif %}
+      </div>
+
+      <div class="card table-card">
+        <h2>Зведення за наративами</h2>
+        {% if narratives %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Наратив</th>
+                <th>Категорія</th>
+                <th>К-сть</th>
+                <th>Сер. score</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in narratives %}
+              <tr>
+                <td>{{ row.narrative_name }}</td>
+                <td>{{ row.category }}</td>
+                <td>{{ row.message_count }}</td>
+                <td>{{ row.avg_narrative_score }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}<p class="muted">Немає даних.</p>{% endif %}
+      </div>
+
+      <div class="card table-card">
+        <h2>ML-кластери</h2>
+        {% if clusters %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Кластер</th>
+                <th>К-сть</th>
+                <th>Домінантний наратив</th>
+                <th>Ключові слова</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in clusters %}
+              <tr>
+                <td>{{ row.ml_cluster_id }}</td>
+                <td>{{ row.message_count }}</td>
+                <td>{{ row.dominant_narrative }}</td>
+                <td class="text-cell">{{ row.cluster_keywords }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}<p class="muted">Немає даних.</p>{% endif %}
+      </div>
+    </section>
+  </div>
+</body>
+</html>
